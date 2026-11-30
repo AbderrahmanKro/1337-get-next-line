@@ -6,11 +6,94 @@
 /*   By: ael-hair <ael-hair@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:03:09 by ael-hair          #+#    #+#             */
-/*   Updated: 2026/11/27 15:36:41 by ael-hair         ###   ########.fr       */
+/*   Updated: 2026/11/30 15:31:10 by ael-hair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "get_next_line.h"
+
 char	*get_next_line(int fd)
 {
-    
+	static char *stash;
+	char		*line;
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+
+	stash = fill(fd, stash);
+	if (!stash)
+		return (NULL);
+	if (!stash[0])
+	{
+		free(stash);
+		return (NULL);
+	}
+	line = extract(stash);
+	if (!line)
+	{
+		free (stash);
+		return (NULL);
+	}
+	
+	
+}
+
+char	*fill(int fd, char *stash)
+{
+	char* buffer;
+	int bytes;
+
+	buffer = malloc(BUFFER_SIZE + 1);
+	if (!buffer)
+	{
+		free(stash);
+		return(NULL);
+	}
+	bytes = 1;
+	while (bytes > 0 && (!ft_strchr(stash, '\n')))
+	{
+		bytes = read(fd, buffer, BUFFER_SIZE);
+		if (bytes < 0)
+		{
+			free(buffer);
+			free(stash);
+			return (NULL);
+		}
+		buffer[bytes] = '\0';
+		stash = ft_strjoin(stash, buffer);
+		if (!stash)
+		{
+			free(buffer);
+			return(NULL);
+		}
+	}
+	free(buffer);
+	return(stash);
+}
+
+char	*extract(char *stash)
+{
+	size_t	len;
+	size_t	i;
+	char	*line;
+	
+	len = 0;
+	while (stash[len] && stash[len] != '\n')
+	{
+		len++;
+	}
+	if (stash[len] == '\n')
+	{
+		len++;
+	}
+	line = malloc(len + 1);
+	if (!line)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		line[i] = stash[i];
+		i++;
+	}
+	line[i] = '\0';
+	return (line);
 }
