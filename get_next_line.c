@@ -6,7 +6,7 @@
 /*   By: ael-hair <ael-hair@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:03:09 by ael-hair          #+#    #+#             */
-/*   Updated: 2026/11/30 15:31:10 by ael-hair         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:26:16 by ael-hair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,8 @@ char	*get_next_line(int fd)
 		free (stash);
 		return (NULL);
 	}
-	
-	
+	stash = trim(stash);
+	return(line);
 }
 
 char	*fill(int fd, char *stash)
@@ -96,4 +96,32 @@ char	*extract(char *stash)
 	}
 	line[i] = '\0';
 	return (line);
+}
+char	*trim(char *stash)
+{
+	size_t	i;
+	size_t	j;
+	char	*rest;
+
+	i = 0;
+	while (stash[i] && stash[i] != '\n')
+		i++;
+	if (!stash[i] || !stash[i + 1])
+	{
+		free(stash);
+		return (NULL);
+	}
+	rest = malloc(ft_strlen(stash) - i);
+	if (!rest)
+	{
+		free(stash);
+		return (NULL);
+	}
+	i++;
+	j = 0;
+	while (stash[i])
+		rest[j++] = stash[i++];
+	rest[j] = '\0';
+	free(stash);
+	return (rest);
 }
