@@ -6,7 +6,7 @@
 /*   By: ael-hair <ael-hair@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:03:09 by ael-hair          #+#    #+#             */
-/*   Updated: 2026/12/03 14:26:16 by ael-hair         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:28:15 by ael-hair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,9 @@
 
 char	*get_next_line(int fd)
 {
-	static char *stash;
+	static char	*stash;
 	char		*line;
+
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 
@@ -34,19 +35,19 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	stash = trim(stash);
-	return(line);
+	return (line);
 }
 
 char	*fill(int fd, char *stash)
 {
-	char* buffer;
-	int bytes;
+	char	*buffer;
+	int		bytes;
 
 	buffer = malloc(BUFFER_SIZE + 1);
 	if (!buffer)
 	{
 		free(stash);
-		return(NULL);
+		return (NULL);
 	}
 	bytes = 1;
 	while (bytes > 0 && (!ft_strchr(stash, '\n')))
@@ -63,11 +64,11 @@ char	*fill(int fd, char *stash)
 		if (!stash)
 		{
 			free(buffer);
-			return(NULL);
+			return (NULL);
 		}
 	}
 	free(buffer);
-	return(stash);
+	return (stash);
 }
 
 char	*extract(char *stash)
@@ -75,7 +76,7 @@ char	*extract(char *stash)
 	size_t	len;
 	size_t	i;
 	char	*line;
-	
+
 	len = 0;
 	while (stash[len] && stash[len] != '\n')
 	{
@@ -97,6 +98,7 @@ char	*extract(char *stash)
 	line[i] = '\0';
 	return (line);
 }
+
 char	*trim(char *stash)
 {
 	size_t	i;
