@@ -6,7 +6,7 @@
 /*   By: ael-hair <ael-hair@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:03:09 by ael-hair          #+#    #+#             */
-/*   Updated: 2026/12/07 09:50:38 by ael-hair         ###   ########.fr       */
+/*   Updated: 2026/12/07 10:09:35 by ael-hair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,14 @@ char	*get_next_line(int fd)
 	if (!stash[0])
 	{
 		free(stash);
+		stash = NULL;
 		return (NULL);
 	}
 	line = ft_extract(stash);
 	if (!line)
 	{
 		free (stash);
+		stash = NULL;
 		return (NULL);
 	}
 	stash = ft_trim(stash);
@@ -43,11 +45,10 @@ char	*ft_fill(int fd, char *stash)
 	char	*buffer;
 	int		bytes;
 
-	buffer = malloc(BUFFER_SIZE + 1);
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buffer)
 	{
-		free(stash);
-		return (NULL);
+		return (ft_free_null(stash));
 	}
 	bytes = 1;
 	while (bytes > 0 && (!ft_strchr(stash, '\n')))
@@ -56,16 +57,12 @@ char	*ft_fill(int fd, char *stash)
 		if (bytes < 0)
 		{
 			free(buffer);
-			free(stash);
-			return (NULL);
+			return (ft_free_null(stash));
 		}
 		buffer[bytes] = '\0';
 		stash = ft_strjoin(stash, buffer);
 		if (!stash)
-		{
-			free(buffer);
-			return (NULL);
-		}
+			return (ft_free_null(buffer));
 	}
 	free(buffer);
 	return (stash);
