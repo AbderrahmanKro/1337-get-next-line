@@ -6,15 +6,15 @@
 /*   By: ael-hair <ael-hair@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:03:12 by ael-hair          #+#    #+#             */
-/*   Updated: 2026/12/03 14:21:21 by ael-hair         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:48:44 by ael-hair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t  ft_strlen(const char *s)
+size_t	ft_strlen(const char *s)
 {
-	size_t i;
+	size_t	i;
 
 	i = 0;
 	while (s && s[i])
@@ -22,12 +22,12 @@ size_t  ft_strlen(const char *s)
 	return (i);
 }
 
-char    *ft_strchr(const char *s, int c)
+char	*ft_strchr(const char *s, int c)
 {
-	size_t i;
+	size_t	i;
 
 	if (!s)
-	return (NULL);
+		return (NULL);
 	i = 0;
 	while (s[i])
 	{

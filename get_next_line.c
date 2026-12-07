@@ -6,7 +6,7 @@
 /*   By: ael-hair <ael-hair@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 15:03:09 by ael-hair          #+#    #+#             */
-/*   Updated: 2026/12/07 09:28:15 by ael-hair         ###   ########.fr       */
+/*   Updated: 2026/12/07 09:50:38 by ael-hair         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 
-	stash = fill(fd, stash);
+	stash = ft_fill(fd, stash);
 	if (!stash)
 		return (NULL);
 	if (!stash[0])
@@ -28,17 +28,17 @@ char	*get_next_line(int fd)
 		free(stash);
 		return (NULL);
 	}
-	line = extract(stash);
+	line = ft_extract(stash);
 	if (!line)
 	{
 		free (stash);
 		return (NULL);
 	}
-	stash = trim(stash);
+	stash = ft_trim(stash);
 	return (line);
 }
 
-char	*fill(int fd, char *stash)
+char	*ft_fill(int fd, char *stash)
 {
 	char	*buffer;
 	int		bytes;
@@ -71,7 +71,7 @@ char	*fill(int fd, char *stash)
 	return (stash);
 }
 
-char	*extract(char *stash)
+char	*ft_extract(char *stash)
 {
 	size_t	len;
 	size_t	i;
@@ -99,7 +99,7 @@ char	*extract(char *stash)
 	return (line);
 }
 
-char	*trim(char *stash)
+char	*ft_trim(char *stash)
 {
 	size_t	i;
 	size_t	j;
